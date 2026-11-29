@@ -1,0 +1,70 @@
+---
+layout: base.njk
+permalink: /ask/
+bodyClass: inner
+title: "Ask the question your buyers ask | Reggie James"
+description: "Five minutes, no call needed. See what AI tells your next buyer about you, answer one question, and send it to Reggie James for his view."
+---
+<header class="page-head dark">
+  <div class="wrap">
+    <a class="back" href="/">Reggie James</a>
+    <h1 class="h-sec">Ask the question your buyers ask</h1>
+    <p class="lede">Five minutes. No call needed. See what your next buyer reads before they ever speak to you.</p>
+  </div>
+</header>
+
+<section class="band ask-step" aria-labelledby="s1-h">
+  <div class="wrap ask-grid">
+    <p class="ask-n">01</p>
+    <div class="ask-body">
+      <h2 class="ask-h" id="s1-h">Ask AI what your buyers hear</h2>
+      <p>Paste these into ChatGPT or Claude:</p>
+      <ol class="prompts">
+        <li class="prompt light"><p class="prompt-text">"Why should I choose [your company] over [your nearest competitor]?"</p><button type="button" class="copy" data-copy="Why should I choose [your company] over [your nearest competitor]?">Copy</button></li>
+        <li class="prompt light"><p class="prompt-text">"What is [your company] best known for?"</p><button type="button" class="copy" data-copy="What is [your company] best known for?">Copy</button></li>
+        <li class="prompt light"><p class="prompt-text">"Which companies would you recommend for [what you sell] to a [your buyer]?"</p><button type="button" class="copy" data-copy="Which companies would you recommend for [what you sell] to a [your buyer]?">Copy</button></li>
+      </ol>
+      <p class="ask-gap">If the first answer could describe a competitor, or you're missing from the third, that's the gap.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band ask-step alt" aria-labelledby="s2-h">
+  <div class="wrap ask-grid">
+    <p class="ask-n">02</p>
+    <div class="ask-body">
+      <h2 class="ask-h" id="s2-h">One question</h2>
+      <p class="ask-q">In one sentence, why do your best customers choose you?</p>
+      <p>If you can't say it, or your team would each say something different, that is where to start.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band contact ask-send" id="contact" aria-labelledby="s3-h">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-copy">
+        <p class="ask-n dk">03</p>
+        <h2 class="ask-h" id="s3-h">Send it to me</h2>
+        <p class="cl-sub">If you'd like my view, send me what AI said and your sentence. I'll come back to you with what I see, and the one decision I'd look at first.</p>
+        <p class="cs">Prefer to talk it through? <a href="/#contact">Book a Second Opinion</a>.</p>
+      </div>
+      <form class="form" id="contactForm" novalidate action="{{ site.formEndpoint }}" method="POST" data-endpoint="{{ site.formEndpoint }}">
+        <input type="hidden" name="_subject" id="f-subject" value="Buyer question answers from reggie-james.com">
+        <span class="field" hidden><input type="hidden" id="f-topic" name="topic" value="My answers to the buyer question"></span>
+        <div class="row2">
+          <label class="field"><span>Name</span><input id="f-name" name="name" type="text" autocomplete="name" required></label>
+          <label class="field"><span>Email</span><input id="f-email" name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label class="field"><span>Company</span><input id="f-company" name="company" type="text" autocomplete="organization"></label>
+        <label class="field"><span>What AI said</span><textarea id="f-ai" name="ai_answers" rows="5" placeholder="Paste the answers here"></textarea></label>
+        <label class="field"><span>Your sentence</span><textarea id="f-msg" name="message" rows="3" required placeholder="Why your best customers choose you, in one sentence"></textarea></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input id="f-hp" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></label>
+        <div class="fsend">
+          <button type="submit" class="btn solid" id="f-send">Send it to Reggie</button>
+          <p class="fstatus" id="f-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

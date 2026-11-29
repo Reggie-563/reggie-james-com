@@ -116,7 +116,7 @@
       if(subj){ subj.value = 'reggie-james.com: ' + topic + ' (' + who + ')'; }
       fetch(endpoint, {method:'POST', headers:{'Accept':'application/json'}, body:new FormData(form)})
         .then(function(r){
-          if(r.ok){ form.reset(); say('Thank you. Your message has been sent and I will be in touch soon.', 'ok'); return; }
+          if(r.ok){ form.reset(); say('Thank you. Your message has been sent. I will be in touch.', 'ok'); return; }
           return r.json().then(function(d){
             var msg = d && d.errors && d.errors.length ? d.errors.map(function(x){ return x.message; }).join(' ') : '';
             say((msg ? msg + ' ' : 'Your message could not be sent. ') + 'Please try again, or message me on LinkedIn.', 'err');
@@ -129,6 +129,16 @@
       el.addEventListener('input', function(){ var f = el.closest('.field'); if(f) f.classList.remove('bad'); });
     });
   }
+  /* Copy a prompt to the clipboard */
+  document.querySelectorAll('button.copy[data-copy]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = b.getAttribute('data-copy');
+      function done(){ b.textContent = 'Copied'; b.classList.add('done'); setTimeout(function(){ b.textContent = 'Copy'; b.classList.remove('done'); }, 1800); }
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done, function(){}); }
+      else { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} ta.remove(); }
+    });
+  });
+
   /* Shorts: silent preview on hover, full player with sound on click */
   var clips = Array.prototype.slice.call(document.querySelectorAll('a.clip'));
   var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -233,7 +243,7 @@
 
   /* Sections ease into view as you reach them */
   if(!reduce && 'IntersectionObserver' in window){
-    var rv = Array.prototype.slice.call(document.querySelectorAll('.pe-head, .chap-head, .who-card, .svc, .how-steps li, .fig, .chapter, .tcard, .why-grid > *, .faq-list details, .contact-grid > *, .scard'));
+    var rv = Array.prototype.slice.call(document.querySelectorAll('.pe-head, .chap-head, .who-card, .svc, .how-steps li, .fig, .chapter, .tcard, .why-grid > *, .faq-list details, .contact-grid > *, .scard, .big-pains li, .beat, .change-list li, .start-steps li, .shifts li, .dont-list li, .prompt'));
     var vh0 = window.innerHeight;
     rv.forEach(function(el){
       el.classList.add('rv');

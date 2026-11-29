@@ -17,6 +17,7 @@ eleventyExcludeFromCollections: true
     </video:video>
     {%- endfor %}
   </url>
+  <url><loc>{{ site.url }}/ask/</loc><lastmod>{{ buildDate }}</lastmod></url>
   <url><loc>{{ site.url }}/thinking/</loc><lastmod>{{ buildDate }}</lastmod></url>
   {%- for p in collections.thinking %}
   <url><loc>{{ p.url | abs(site.url) }}</loc><lastmod>{{ (p.data.updated or p.date) | isoDate }}</lastmod>{% if p.data.image %}<image:image><image:loc>{{ p.data.image | abs(site.url) }}</image:loc></image:image>{% endif %}</url>
