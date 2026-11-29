@@ -20,7 +20,7 @@ export default function () {
       makesOffer: [
         ["Ask the question your buyers ask", "A free five-minute exercise for B2B tech CEOs: see what AI tells buyers about the company, answer why the best customers choose it, and send the answers for Reggie James's view."],
         ["The Second Opinion", "A free twenty-minute call on one commercial decision before money is committed: an agency, a CMO or CRO hire, a growth plan or an investment."],
-        ["The Why You Session", "One day, fixed fee. Works out why a customer should choose the company and what to change first, delivered in writing."],
+        ["The Deciding Factor", "Research on the market, competitors and buyers done in advance, then half a day with Reggie James to decide why a customer should choose the company and what to change first. The answer is delivered in writing. Fixed fee."],
         ["Advisory", "Ongoing advisory that puts the answer to work across sales, marketing and product, with Digital Clarity's team where a programme needs one."]
       ].map(([name, description]) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, description, provider: id("person"), areaServed: ["United Kingdom", "Europe", "United States"] } })),
       sameAs: [s.linkedin, s.instagram, s.x, s.substack, s.medium, s.podcast, s.youtube]
